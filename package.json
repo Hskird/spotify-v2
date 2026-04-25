@@ -1,0 +1,18 @@
+{
+  "name": "subsaver-spotify-v2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Subsaver V2 full-stack Spotify upgrade site with Upgrader.cc integration and local key inventory dashboard.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0"
+  }
+}

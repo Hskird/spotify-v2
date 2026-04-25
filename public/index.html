@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subsaver V2 | Instant Spotify Upgrade</title>
+    <meta
+      name="description"
+      content="Subsaver V2 upgrades Spotify accounts through a secure backend flow with automatic key claim and direct Upgrader.cc integration."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <div class="site-shell">
+      <header class="site-header panel">
+        <a class="brand" href="#top">
+          <span class="brand-mark">SV2</span>
+          <span class="brand-copy">
+            <strong>Subsaver V2</strong>
+            <span>Instant Spotify upgrade flow</span>
+          </span>
+        </a>
+
+        <nav class="main-nav">
+          <a href="#order">Order</a>
+          <a href="#stock">Stock</a>
+          <a href="#flow">How it works</a>
+          <a href="/admin.html" class="nav-pill">Admin</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <article class="panel hero-copy">
+            <p class="eyebrow">Spotify upgrade automation</p>
+            <h1>Customer orders. Your site claims an unused key. Upgrade starts instantly.</h1>
+            <p class="hero-text">
+              This version is built as a real full-stack site. The customer enters their Spotify
+              login and password, the backend takes one unused key from your dashboard inventory,
+              and then sends the upgrade request through Upgrader.cc.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#order">Start order flow</a>
+              <a class="btn btn-secondary" href="/admin.html">Open key dashboard</a>
+            </div>
+
+            <div class="metric-grid">
+              <div class="metric-card">
+                <span>Flow</span>
+                <strong>Claim + Upgrade</strong>
+              </div>
+              <div class="metric-card">
+                <span>API Mode</span>
+                <strong>Secure backend</strong>
+              </div>
+              <div class="metric-card">
+                <span>Inventory</span>
+                <strong id="public-unused-keys">-- keys</strong>
+              </div>
+            </div>
+          </article>
+
+          <aside class="panel hero-side">
+            <div class="status-badge" id="public-health">Checking stock API...</div>
+            <h2>Reseller-ready front-end with a private key inventory behind it.</h2>
+            <p>
+              The public page never exposes your Upgrader API key. Only the server calls the real
+              API. That means this can be deployed properly later on a Node host.
+            </p>
+
+            <div class="signal-list">
+              <div class="signal-item">
+                <strong>Public page</strong>
+                <span>Customer enters contact email, Spotify login, password, and country.</span>
+              </div>
+              <div class="signal-item">
+                <strong>Private inventory</strong>
+                <span>You import unused reseller keys inside the admin dashboard.</span>
+              </div>
+              <div class="signal-item">
+                <strong>Upgrade action</strong>
+                <span>Backend claims one unused key and sends the request to Upgrader.cc.</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="section-grid">
+          <article class="panel order-panel" id="order">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">Order form</p>
+                <h2>Upgrade a Spotify account now</h2>
+              </div>
+              <span class="tiny-badge">Live backend flow</span>
+            </div>
+
+            <form id="upgrade-form" class="form-grid">
+              <label class="field full-span">
+                <span>Customer email</span>
+                <input type="email" name="customerEmail" placeholder="customer@email.com" required />
+              </label>
+
+              <label class="field">
+                <span>Spotify email / login</span>
+                <input type="text" name="spotifyLogin" placeholder="Spotify login" required />
+              </label>
+
+              <label class="field">
+                <span>Spotify password</span>
+                <input type="password" name="spotifyPassword" placeholder="Spotify password" required />
+              </label>
+
+              <label class="field full-span">
+                <span>Preferred country</span>
+                <select name="country" id="country-select"></select>
+              </label>
+
+              <div class="full-span action-row">
+                <button class="btn btn-primary" type="submit">Claim key and upgrade</button>
+              </div>
+            </form>
+
+            <div id="order-result" class="result-box muted-box">
+              Submit the form to start the upgrade flow.
+            </div>
+          </article>
+
+          <article class="panel stock-panel" id="stock">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">Live stock</p>
+                <h2>Current stock visibility</h2>
+              </div>
+              <button class="btn btn-secondary btn-small" id="refresh-stock" type="button">Refresh</button>
+            </div>
+
+            <div id="stock-grid" class="stock-grid">
+              <div class="empty-state">Loading stock...</div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel info-panel" id="flow">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">How it works</p>
+              <h2>A clean order flow for your next version</h2>
+            </div>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <span>01</span>
+              <strong>You import unused keys</strong>
+              <p>Paste one key per line in the private admin dashboard.</p>
+            </div>
+            <div class="step-card">
+              <span>02</span>
+              <strong>Customer submits the order</strong>
+              <p>The public site collects the Spotify login, password, country, and email.</p>
+            </div>
+            <div class="step-card">
+              <span>03</span>
+              <strong>Backend claims a key</strong>
+              <p>An unused key is reserved immediately so two customers do not get the same one.</p>
+            </div>
+            <div class="step-card">
+              <span>04</span>
+              <strong>Upgrade request is sent</strong>
+              <p>Server calls the official API through `POST /api/upgrade` using your secret key.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

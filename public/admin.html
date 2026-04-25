@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subsaver V2 | Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="admin-body">
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <div class="site-shell">
+      <header class="site-header panel">
+        <a class="brand" href="/">
+          <span class="brand-mark">SV2</span>
+          <span class="brand-copy">
+            <strong>Subsaver V2 Admin</strong>
+            <span>Key inventory and order control</span>
+          </span>
+        </a>
+
+        <nav class="main-nav">
+          <a href="/">Public site</a>
+          <button class="nav-pill button-like" id="logout-button" type="button">Logout</button>
+        </nav>
+      </header>
+
+      <main class="admin-main">
+        <section class="panel login-panel" id="login-panel">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Admin access</p>
+              <h2>Login to manage keys</h2>
+            </div>
+          </div>
+
+          <form id="login-form" class="inline-form">
+            <input type="password" name="password" placeholder="Admin password" required />
+            <button class="btn btn-primary" type="submit">Login</button>
+          </form>
+          <div id="login-message" class="result-box muted-box">Enter the admin password from your `.env` file.</div>
+        </section>
+
+        <section class="admin-dashboard hidden" id="dashboard-panel">
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="section-head">
+                <div>
+                  <p class="section-kicker">Inventory import</p>
+                  <h2>Add unused keys</h2>
+                </div>
+              </div>
+              <form id="import-form" class="form-grid">
+                <label class="field full-span">
+                  <span>Optional note</span>
+                  <input type="text" name="note" placeholder="Batch note / source" />
+                </label>
+                <label class="field full-span">
+                  <span>Keys list</span>
+                  <textarea name="keysText" rows="10" placeholder="One key per line" required></textarea>
+                </label>
+                <div class="full-span action-row">
+                  <button class="btn btn-primary" type="submit">Import keys</button>
+                </div>
+              </form>
+              <div id="import-message" class="result-box muted-box">No import yet.</div>
+            </article>
+
+            <article class="panel">
+              <div class="section-head">
+                <div>
+                  <p class="section-kicker">Live summary</p>
+                  <h2>Inventory and orders</h2>
+                </div>
+              </div>
+
+              <div class="metric-grid admin-metrics">
+                <div class="metric-card">
+                  <span>Unused keys</span>
+                  <strong id="summary-unused">0</strong>
+                </div>
+                <div class="metric-card">
+                  <span>Used keys</span>
+                  <strong id="summary-used">0</strong>
+                </div>
+                <div class="metric-card">
+                  <span>Failed orders</span>
+                  <strong id="summary-failed">0</strong>
+                </div>
+                <div class="metric-card">
+                  <span>Successful orders</span>
+                  <strong id="summary-success">0</strong>
+                </div>
+              </div>
+
+              <div class="result-box muted-box">
+                Import your reseller keys here. The backend will claim one unused key every time the
+                public order form succeeds.
+              </div>
+            </article>
+          </div>
+
+          <section class="dashboard-grid">
+            <article class="panel">
+              <div class="section-head">
+                <div>
+                  <p class="section-kicker">Key inventory</p>
+                  <h2>Current key list</h2>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="keys-table">
+                  <thead>
+                    <tr>
+                      <th>Key</th>
+                      <th>Status</th>
+                      <th>Note</th>
+                      <th>Assigned order</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td colspan="5">Loading...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="section-head">
+                <div>
+                  <p class="section-kicker">Recent orders</p>
+                  <h2>Upgrade activity</h2>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="orders-table">
+                  <thead>
+                    <tr>
+                      <th>Order</th>
+                      <th>Customer</th>
+                      <th>Spotify login</th>
+                      <th>Country</th>
+                      <th>Status</th>
+                      <th>Key</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td colspan="6">Loading...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="/admin.js" defer></script>
+  </body>
+</html>
